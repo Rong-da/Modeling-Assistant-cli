@@ -1,0 +1,93 @@
+{
+  "name": "Blender Official Doc Shortcut Operator Mapping",
+  "version": "2.0",
+  "source": "blender 快捷键.txt 官方手册",
+  "shortcut_map": {
+    "attr_panel": {
+      "ctrl-c_attr": {"label": "复制属性单值", "code": "SIMULATE_INPUT"},
+      "ctrl-v_attr": {"label": "粘贴属性单值", "code": "SIMULATE_INPUT"},
+      "ctrl-alt-c_attr": {"label": "复制向量/色彩完整值", "code": "SIMULATE_INPUT"},
+      "ctrl-alt-v_attr": {"label": "粘贴向量/色彩完整值", "code": "SIMULATE_INPUT"},
+      "rmb_attr_menu": {"label": "右键打开属性菜单", "code": "SIMULATE_INPUT"},
+      "backspace_clear_val": {"label": "清空数值归零", "code": "SIMULATE_INPUT"},
+      "minus_neg_val": {"label": "数值取反", "code": "SIMULATE_INPUT"},
+      "ctrl-wheel_val": {"label": "滚轮增减数值", "code": "SIMULATE_INPUT"},
+      "return_confirm_val": {"label": "确认数值输入", "code": "SIMULATE_INPUT"}
+    },
+    "animation": {
+      "i_insert_key": {"label": "I 插入关键帧", "code": "bpy.ops.anim.keyframe_insert_menu()"},
+      "alt-i_del_key": {"label": "Alt-I 删除单属性关键帧", "code": "bpy.ops.anim.keyframe_delete()"},
+      "shift-alt-i_clear_all_fcurve": {"label": "清除物体全部F曲线", "code": "for fcurve in bpy.context.active_object.animation_data.action.fcurves: bpy.context.active_object.animation_data.action.fcurves.remove(fcurve)"},
+      "ctrl-d_add_driver": {"label": "Ctrl-D 添加驱动", "code": "bpy.ops.anim.driver_add()"},
+      "ctrl-alt-d_del_driver": {"label": "Ctrl-Alt-D 删除驱动", "code": "bpy.ops.anim.driver_remove()"},
+      "k_knife_keyframe": {"label": "K 添加插帧集", "code": "bpy.ops.graph.keyframe_insert()"},
+      "alt-k_clear_knife": {"label": "Alt-K 清除插帧集", "code": "bpy.ops.graph.keyframe_delete()"},
+      "space_play_anim": {"label": "空格播放暂停动画", "code": "bpy.ops.screen.animation_play()"},
+      "shift-space_play": {"label": "Shift+空格播放", "code": "bpy.ops.screen.animation_play()"},
+      "shift-ctrl-space_rev_play": {"label": "反向播放动画", "code": "bpy.ops.screen.animation_play(reverse=True)"},
+      "s_key_locrotscale": {"label": "S 插入位置旋转缩放关键帧", "code": "bpy.ops.anim.keyframe_insert_menu(type='LOC_ROT_SCALE')"},
+      "shift-s_key_menu": {"label": "Shift-S 关键帧菜单", "code": "bpy.ops.anim.keyframe_insert_menu()"},
+      "shift-w_key_loc": {"label": "Shift-W 插入位置关键帧", "code": "bpy.ops.anim.keyframe_insert_menu(type='LOCATION')"},
+      "shift-e_key_rot": {"label": "Shift-E 插入旋转关键帧", "code": "bpy.ops.anim.keyframe_insert_menu(type='ROTATION')"},
+      "shift-r_key_scale": {"label": "Shift-R 插入缩放关键帧", "code": "bpy.ops.anim.keyframe_insert_menu(type='SCALE')"}
+    },
+    "global": {
+      "ctrl-o": {"label": "打开文件", "code": "bpy.ops.wm.open_file()"},
+      "ctrl-s": {"label": "保存工程", "code": "bpy.ops.wm.save_mainfile()"},
+      "ctrl-n": {"label": "新建空白文件", "code": "bpy.ops.wm.read_homefile(use_empty=True)"},
+      "ctrl-z": {"label": "撤销", "code": "bpy.ops.ed.undo()"},
+      "shift-ctrl-z": {"label": "重做", "code": "bpy.ops.ed.redo()"},
+      "ctrl-q": {"label": "退出Blender", "code": "bpy.ops.wm.quit_blender()"},
+      "f2_rename": {"label": "F2重命名", "code": "bpy.ops.object.rename()"},
+      "f9_redo_last": {"label": "F9修改上一步操作", "code": "bpy.ops.redo_last()"},
+      "f11_render_window": {"label": "F11打开渲染窗口", "code": "bpy.ops.render.view_show()"},
+      "f12_render_still": {"label": "F12渲染单帧", "code": "bpy.ops.render.render(write_still=True)"},
+      "ctrl-space_max_region": {"label": "最大化区域", "code": "bpy.ops.screen.region_toggle()"},
+      "ctrl-alt-space_fullscreen": {"label": "全屏切换", "code": "bpy.ops.window.fullscreen_toggle()"},
+      "ctrl-pageup_next_workspace": {"label": "下一个工作区", "code": "bpy.ops.screen.workspace_cycle(direction=1)"},
+      "ctrl-pagedown_prev_workspace": {"label": "上一个工作区", "code": "bpy.ops.screen.workspace_cycle(direction=-1)"},
+      "esc_cancel_modal": {"label": "ESC取消操作", "code": "bpy.ops.ops.modal_cancel()"}
+    },
+    "editor_common": {
+      "a_select_all": {"label": "A全选", "code": "bpy.ops.mesh.select_all(action='SELECT')"},
+      "alt-a_deselect_all": {"label": "Alt-A取消全选", "code": "bpy.ops.mesh.select_all(action='DESELECT')"},
+      "ctrl-i_invert_select": {"label": "Ctrl-I反选", "code": "bpy.ops.mesh.select_all(action='INVERT')"},
+      "h_hide_selected": {"label": "H隐藏选中", "code": "bpy.ops.object.hide_view_set(unselected=False)"},
+      "alt-h_unhide_all": {"label": "Alt-H显示全部", "code": "bpy.ops.object.hide_view_clear()"},
+      "t_toggle_toolbar": {"label": "T切换工具栏", "code": "bpy.context.space_data.show_toolbar = not bpy.context.space_data.show_toolbar"},
+      "n_toggle_sidebar": {"label": "N切换侧栏", "code": "bpy.context.space_data.show_region_ui = not bpy.context.space_data.show_region_ui"}
+    },
+    "view3d": {
+      "tab_edit_mode": {"label": "Tab进入编辑模式", "code": "bpy.ops.object.mode_set(mode='EDIT')"},
+      "tab_object_mode": {"label": "Tab切回物体模式", "code": "bpy.ops.object.mode_set(mode='OBJECT')"},
+      "mesh_select_vert": {"label": "1点选择", "code": "bpy.context.tool_settings.mesh_select_mode = (True, False, False)"},
+      "mesh_select_edge": {"label": "2边选择", "code": "bpy.context.tool_settings.mesh_select_mode = (False, True, False)"},
+      "mesh_select_face": {"label": "3面选择", "code": "bpy.context.tool_settings.mesh_select_mode = (False, False, True)"},
+      "ctrl_gizmo_toggle": {"label": "切换操纵器显示", "code": "bpy.context.space_data.show_gizmo = not bpy.context.space_data.show_gizmo"},
+      "shift_grave_walk_nav": {"label": "步行飞行视图", "code": "bpy.ops.view3d.walk_navigate()"}
+    },
+    "industry_standard": {
+      "f1_view_front": {"label": "F1前视图", "code": "bpy.ops.view3d.view_axis(type='FRONT')"},
+      "f2_view_right": {"label": "F2侧视图", "code": "bpy.ops.view3d.view_axis(type='RIGHT')"},
+      "f3_view_top": {"label": "F3顶视图", "code": "bpy.ops.view3d.view_axis(type='TOP')"},
+      "f4_view_cam": {"label": "F4相机视图", "code": "bpy.ops.view3d.view_camera()"},
+      "f_view_selected": {"label": "F框显选中", "code": "bpy.ops.view3d.view_selected()"},
+      "a_view_all": {"label": "A框显全部", "code": "bpy.ops.view3d.view_all()"},
+      "ctrl-duplicate": {"label": "Ctrl-D复制物体", "code": "bpy.ops.object.duplicate()"},
+      "p_set_parent": {"label": "P设置父级", "code": "bpy.ops.object.parent_set(type='OBJECT')"},
+      "return_rename_item": {"label": "回车重命名", "code": "bpy.ops.object.rename()"},
+      "ctrl-return_render": {"label": "Ctrl+回车渲染", "code": "bpy.ops.render.render(write_still=True)"},
+      "w_move_tool": {"label": "W移动工具", "code": "bpy.ops.transform.translate()"},
+      "r_rotate_tool": {"label": "R旋转工具", "code": "bpy.ops.transform.rotate()"},
+      "e_extrude": {"label": "E挤出", "code": "bpy.ops.mesh.extrude_region_move()"},
+      "q_box_select": {"label": "Q框选", "code": "bpy.ops.view3d.select_box()"},
+      "c_circle_select": {"label": "C圈选", "code": "bpy.ops.view3d.select_circle()"},
+      "b_proportional_edit": {"label": "B软选择开关", "code": "bpy.context.tool_settings.use_proportional_edit = not bpy.context.tool_settings.use_proportional_edit"},
+      "ctrl-b_bevel": {"label": "Ctrl-B倒角", "code": "bpy.ops.mesh.bevel()"},
+      "i_inset": {"label": "I内插面", "code": "bpy.ops.mesh.inset()"},
+      "k_knife_cut": {"label": "K切割工具", "code": "bpy.ops.mesh.knife_tool()"},
+      "alt-c_loop_cut": {"label": "Alt-C循环分割", "code": "bpy.ops.mesh.loop_cut()"},
+      "select_linked": {"label": "]选择相连元素", "code": "bpy.ops.mesh.select_linked()"}
+    }
+  }
+}
